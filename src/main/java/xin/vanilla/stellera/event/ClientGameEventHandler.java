@@ -1,0 +1,121 @@
+package xin.vanilla.stellera.event;
+
+import net.minecraft.world.entity.Entity;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerContainerEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import xin.vanilla.stellera.StelleraRaid;
+
+/**
+ * 客户端 Game事件处理器
+ */
+@Mod.EventBusSubscriber(modid = StelleraRaid.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public class ClientGameEventHandler {
+    private static final Logger LOGGER = LogManager.getLogger();
+
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        LOGGER.debug("Client: Player logged out.");
+    }
+
+    /**
+     * 客户端Tick事件
+     */
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) {
+        }
+    }
+
+    /**
+     * 服务端Tick事件
+     */
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        EventHandlerProxy.onServerTick(event);
+    }
+
+    /**
+     * 世界Tick事件
+     */
+    @SubscribeEvent
+    public static void onWorldTick(TickEvent.LevelTickEvent event) {
+        EventHandlerProxy.onWorldTick(event);
+    }
+
+    /**
+     * 能力附加事件
+     */
+    @SubscribeEvent
+    public static void onAttachCapabilityEvent(AttachCapabilitiesEvent<Entity> event) {
+        EventHandlerProxy.onAttachCapabilityEvent(event);
+    }
+
+    /**
+     * 玩家死亡后重生或者从末地回主世界
+     */
+    @SubscribeEvent
+    public static void onPlayerCloned(PlayerEvent.Clone event) {
+        EventHandlerProxy.onPlayerCloned(event);
+    }
+
+    /**
+     * 玩家使用物品
+     */
+    @SubscribeEvent
+    public static void onPlayerUseItem(PlayerInteractEvent.RightClickItem event) {
+        EventHandlerProxy.onPlayerUseItem(event);
+    }
+
+    /**
+     * 玩家右键方块事件
+     */
+    @SubscribeEvent
+    public static void onRightBlock(PlayerInteractEvent.RightClickBlock event) {
+        EventHandlerProxy.onRightBlock(event);
+    }
+
+    /**
+     * 玩家右键实体事件
+     */
+    @SubscribeEvent
+    public static void onRightEntity(PlayerInteractEvent.EntityInteractSpecific event) {
+        EventHandlerProxy.onRightEntity(event);
+    }
+
+    @SubscribeEvent
+    public static void onContainerOpen(PlayerContainerEvent.Open event) {
+        EventHandlerProxy.onContainerOpen(event);
+    }
+
+    @SubscribeEvent
+    public static void onContainerClose(PlayerContainerEvent.Close event) {
+        EventHandlerProxy.onContainerClose(event);
+    }
+
+    /**
+     * 玩家登出事件
+     */
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        EventHandlerProxy.onPlayerLoggedOut(event);
+    }
+
+    @SubscribeEvent
+    public static void onRenderScreen(ScreenEvent event) {
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(ClientPlayerNetworkEvent.LoggingIn event) {
+        LOGGER.debug("Client: Player logged in.");
+    }
+}
